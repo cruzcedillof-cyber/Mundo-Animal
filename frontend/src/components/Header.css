@@ -1,0 +1,354 @@
+
+.header-animal {
+  width: 100%;
+  background: #254B3A;
+  color: #FFFDF8;
+  position: relative;
+  z-index: 1000;
+  box-shadow: 0 8px 25px #172d221c;
+}
+
+/* LOGO */
+.marca-animal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 25px 20px;
+}
+
+.logo-animal {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #A8C3A0;
+  color: #254B3A;
+  font-size: 38px;
+  border-radius: 50%;
+  transition: transform 0.4s ease;
+}
+
+.logo-animal:hover {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.marca-animal h1 {
+  margin: 0;
+  color: #FFFDF8;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+.marca-animal h1 span {
+  color: #D9A58D;
+}
+
+.marca-animal p {
+  margin: 5px 0 0;
+  color: #DCE8D8;
+  font-size: 13px;
+}
+
+/* MENÚ */
+.nav-animal {
+  background: #1D3C2E;
+  padding: 14px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #ffffff15;
+}
+
+.nav-enlaces {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* BOTONES DEL MENÚ */
+.nav-link {
+  background: transparent;
+  border: none;
+  color: #EAF0E7;
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  background: #3B644D;
+  color: #F3D5C6;
+  transform: translateY(-2px);
+}
+
+.nav-link.activo {
+  background: #D97757;
+  color: white;
+  box-shadow: 0 4px 12px #00000015;
+}
+
+/* ADMINISTRACIÓN */
+.admin-animal {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.btn-admin {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #D97757;
+  color: white;
+  border: none;
+  padding: 13px 17px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-admin:hover {
+  background: #B95E43;
+  transform: translateY(-2px);
+}
+
+.btn-admin.activo {
+  background: #A8C3A0;
+  color: #254B3A;
+}
+
+/* FLECHA */
+.flecha {
+  transition: transform 0.3s ease;
+}
+
+.flecha.girada {
+  transform: rotate(180deg);
+}
+
+/* SUBMENÚ */
+.dropdown-animal {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 290px;
+  background: #FFFDF8;
+  border: 1px solid #E5EBDD;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 15px 40px #172d2225;
+  animation: abrirDropdown 0.25s ease;
+}
+
+/* TÍTULO SUBMENÚ */
+.dropdown-titulo {
+  padding: 12px;
+  color: #8A9A8D;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* OPCIONES */
+.dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: none;
+  border-radius: 11px;
+  color: #26352D;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.dropdown-link > span {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E8F0E5;
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.dropdown-link strong {
+  display: block;
+  font-size: 14px;
+}
+
+.dropdown-link small {
+  display: block;
+  margin-top: 4px;
+  color: #819087;
+  font-size: 11px;
+}
+
+.dropdown-link:hover {
+  background: #F1F5ED;
+  transform: translateX(4px);
+}
+
+.dropdown-link.seleccionado {
+  background: #E8F0E5;
+  color: #254B3A;
+}
+
+/* ANIMACIÓN */
+@keyframes abrirDropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+@media (max-width: 1100px) {
+  .nav-animal {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-enlaces {
+    justify-content: center;
+  }
+
+  .admin-animal {
+    align-self: center;
+  }
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+  .marca-animal {
+    padding: 20px 10px;
+  }
+
+  .logo-animal {
+    width: 50px;
+    height: 50px;
+    font-size: 28px;
+  }
+
+  .marca-animal h1 {
+    font-size: 22px;
+  }
+
+  .marca-animal p {
+    font-size: 10px;
+  }
+
+  .nav-animal {
+    padding: 12px 8px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+    padding: 9px;
+  }
+
+  .dropdown-animal {
+    right: 50%;
+    transform: translateX(50%);
+    width: min(290px, 90vw);
+  }
+}
+
+.header-animal {
+  background: #E4F0E5;
+  color: #537B68;
+  box-shadow: 0 6px 20px #6A806B12;
+}
+
+.marca-animal h1 {
+  color: #537B68;
+}
+
+.marca-animal h1 span {
+  color: #C78F9F;
+}
+
+.marca-animal p {
+  color: #819585;
+}
+
+.logo-animal {
+  background: #F6DDE5;
+  color: #A66F82;
+}
+
+.nav-animal {
+  background: #F8F3EA;
+  border-top: 1px solid #EAE5DC;
+}
+
+.nav-link {
+  color: #64766A;
+}
+
+.nav-link:hover {
+  background: #E8E1F5;
+  color: #75658F;
+}
+
+.nav-link.activo {
+  background: #F6DDE5;
+  color: #986779;
+}
+
+.btn-admin {
+  background: #DCEFE4;
+  color: #537B68;
+}
+
+.btn-admin:hover {
+  background: #C7E2CF;
+}
+
+.btn-admin.activo {
+  background: #E8E1F5;
+  color: #75658F;
+}
+
+.dropdown-animal {
+  background: #FFFCF8;
+  border: 1px solid #EAE5DC;
+  box-shadow: 0 15px 35px #6A806B20;
+}
+
+.dropdown-titulo {
+  color: #B18B99;
+}
+
+.dropdown-link {
+  color: #53665A;
+}
+
+.dropdown-link > span {
+  background: #F0F7F1;
+}
+
+.dropdown-link:hover {
+  background: #FFF1F5;
+}
+
+.dropdown-link.seleccionado {
+  background: #F6DDE5;
+  color: #986779;
+}

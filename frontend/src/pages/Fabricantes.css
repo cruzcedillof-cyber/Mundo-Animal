@@ -1,0 +1,150 @@
+
+.fabricantes-pagina {
+  padding: 30px;
+  min-height: 100vh;
+  background: #f4f8f5;
+  color: #263b30;
+}
+
+.fabricantes-encabezado {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.fabricantes-encabezado span {
+  color: #39845b;
+  font-weight: 700;
+}
+
+.fabricantes-encabezado h1 {
+  color: #24583c;
+  margin: 8px 0;
+}
+
+.fabricantes-panel,
+.fabricantes-tabla-panel {
+  max-width: 1150px;
+  margin: 20px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #193b2512;
+}
+
+.fabricantes-panel h2,
+.fabricantes-tabla-panel h2 {
+  margin-top: 0;
+  color: #286344;
+}
+
+.fabricantes-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fabricantes-formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fabricantes-formulario input,
+.fabricantes-busqueda input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #d5e2d8;
+  border-radius: 8px;
+  background: #fbfdfb;
+  font: inherit;
+}
+
+.fabricantes-busqueda {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.fabricantes-busqueda input {
+  flex: 1;
+}
+
+.fabricantes-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.fabricantes-botones button,
+.fabricantes-busqueda button,
+.fabricantes-tabla button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.fab-buscar,
+.fab-insertar {
+  background: #348657;
+  color: white;
+}
+
+.fab-modificar,
+.fab-editar {
+  background: #e7a83c;
+  color: #30230b;
+}
+
+.fab-limpiar {
+  background: #e8eeee;
+  color: #34463b;
+}
+
+.fabricantes-tabla-scroll {
+  overflow-x: auto;
+}
+
+.fabricantes-tabla {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.fabricantes-tabla th {
+  padding: 13px;
+  background: #286344;
+  color: white;
+  text-align: left;
+}
+
+.fabricantes-tabla td {
+  padding: 12px;
+  border-bottom: 1px solid #e3ece5;
+}
+
+.fabricantes-tabla tbody tr:nth-child(even) {
+  background: #f5faf6;
+}
+
+.fab-eliminar {
+  margin-left: 5px;
+  background: #f5dddd;
+  color: #a22d2d;
+}
+
+@media (max-width: 650px) {
+  .fabricantes-pagina {
+    padding: 15px;
+  }
+
+  .fabricantes-formulario {
+    grid-template-columns: 1fr;
+  }
+}

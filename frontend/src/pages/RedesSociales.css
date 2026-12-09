@@ -1,0 +1,123 @@
+
+.redes-pagina {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  box-sizing: border-box;
+}
+
+.redes-encabezado {
+  margin-bottom: 25px;
+}
+
+.redes-etiqueta {
+  display: inline-block;
+  color: #39815e;
+  background: #e8f5ed;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.redes-encabezado h1 {
+  color: #174d38;
+  font-size: 28px;
+  margin: 5px 0 8px;
+}
+
+.redes-encabezado p {
+  color: #777;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.redes-contenedor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.red-social-card {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e2ebe5;
+  border-radius: 14px;
+  box-shadow: 0 4px 13px rgba(28, 76, 52, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.red-social-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(28, 76, 52, 0.12);
+}
+
+.red-social-icono {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 13px;
+  font-size: 25px;
+  background: #f0f5f2;
+}
+
+.red-social-informacion h2 {
+  color: #174d38;
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.red-social-informacion p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.red-social-enlace {
+  grid-column: 1 / -1;
+  display: inline-block;
+  width: fit-content;
+  padding: 9px 15px;
+  border-radius: 8px;
+  background: #e8f5ed;
+  color: #176344;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.red-social-enlace:hover {
+  background: #d4ebdc;
+}
+
+.redes-pie {
+  text-align: center;
+  color: #39815e;
+  font-weight: 600;
+  margin-top: 25px;
+}
+
+@media (max-width: 650px) {
+  .redes-pagina {
+    padding: 22px 14px;
+  }
+
+  .redes-contenedor {
+    grid-template-columns: 1fr;
+  }
+
+  .redes-encabezado h1 {
+    font-size: 24px;
+  }
+}

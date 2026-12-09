@@ -1,0 +1,132 @@
+
+.articulos-pagina {
+  padding: 30px;
+  background: #f4f8f5;
+  min-height: 100vh;
+  color: #263b30;
+}
+
+.articulos-encabezado span {
+  color: #39845b;
+  font-weight: 700;
+}
+
+.articulos-encabezado h1 {
+  margin: 8px 0;
+  color: #24583c;
+}
+
+.articulos-panel, .articulos-tabla-panel {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 20px auto;
+  max-width: 1150px;
+  box-shadow: 0 4px 15px #193b2512;
+}
+
+.articulos-panel h2, .articulos-tabla-panel h2 {
+  color: #286344;
+  margin-top: 0;
+}
+
+.articulos-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.articulos-formulario input, .articulos-formulario select,
+.articulos-formulario textarea, .articulos-busqueda input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d5e2d8;
+  border-radius: 8px;
+  padding: 11px;
+  font: inherit;
+  background: #fbfdfb;
+}
+
+.articulos-ancho {
+  grid-column: 1 / -1;
+}
+
+.articulos-busqueda {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.articulos-busqueda input {
+  flex: 1;
+}
+
+.articulos-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.articulos-botones button, .articulos-busqueda button,
+.articulos-tabla button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.art-btn-buscar, .art-btn-insertar {
+  background: #348657;
+  color: white;
+}
+
+.art-btn-modificar, .art-tabla-editar {
+  background: #e7a83c;
+  color: #30230b;
+}
+
+.art-btn-limpiar {
+  background: #e8eeee;
+  color: #34463b;
+}
+
+.articulos-tabla-scroll {
+  overflow-x: auto;
+}
+
+.articulos-tabla {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 850px;
+  font-size: 13px;
+}
+
+.articulos-tabla th {
+  background: #286344;
+  color: white;
+  padding: 13px;
+  text-align: left;
+}
+
+.articulos-tabla td {
+  padding: 12px;
+  border-bottom: 1px solid #e3ece5;
+}
+
+.articulos-tabla tbody tr:nth-child(even) {
+  background: #f5faf6;
+}
+
+.art-tabla-eliminar {
+  background: #f5dddd;
+  color: #a22d2d;
+  margin-left: 5px;
+}
+
+@media (max-width: 650px) {
+  .articulos-pagina { padding: 15px; }
+  .articulos-formulario { grid-template-columns: 1fr; }
+  .articulos-ancho { grid-column: auto; }
+}
