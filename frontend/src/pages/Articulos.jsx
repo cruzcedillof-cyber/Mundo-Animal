@@ -4,8 +4,8 @@
 import { useEffect, useState } from "react";
 import "./Articulos.css";
 
-const API_ARTICULOS = "http://localhost:3000/api/articulos";
-const API_FABRICANTES = "http://localhost:3000/api/fabricantes";
+const API_ARTICULOS = "https://mundo-animal-wnmk.onrender.com/api/articulos";
+const API_FABRICANTES = "https://mundo-animal-wnmk.onrender.com/api/fabricantes";
 
 function Articulos() {
   const formularioVacio = {

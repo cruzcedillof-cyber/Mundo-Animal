@@ -2,7 +2,49 @@
 import { useEffect, useState } from "react";
 import "./Fabricantes.css";
 
-const API = "http://localhost:3000/api/fabricantes";
+const API = "https://mundo-animal-wnmk.onrender.com/api/fabricantes";
+
+// PETICIONES AL SERVIDOR
+async function peticion(url, opciones = {}) {
+  const controlador = new AbortController();
+  const tiempo = setTimeout(() => controlador.abort(), 90000);
+
+  try {
+    const respuesta = await fetch(url, {
+      ...opciones,
+      signal: controlador.signal,
+      cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+        ...opciones.headers
+      }
+    });
+
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+      throw new Error(
+        datos.error || datos.mensaje || `Error HTTP ${respuesta.status}`
+      );
+    }
+
+    return datos;
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw new Error("El servidor tardó demasiado en responder. Intenta nuevamente.");
+    }
+
+    if (error instanceof TypeError) {
+      throw new Error(
+        "No se pudo conectar con Render. Revisa la conexión del servidor."
+      );
+    }
+
+    throw error;
+  } finally {
+    clearTimeout(tiempo);
+  }
+}
 
 function Fabricantes() {
   const vacio = {
@@ -18,21 +60,24 @@ function Fabricantes() {
   const [busqueda, setBusqueda] = useState("");
   const [editando, setEditando] = useState(false);
   const [cargando, setCargando] = useState(true);
+  const [errorCarga, setErrorCarga] = useState("");
 
-  // CONSULTAR FABRICANTES DESDE MYSQL
+  // CARGAR FABRICANTES
   const cargarFabricantes = async () => {
-    try {
-      const respuesta = await fetch(API);
+    setCargando(true);
+    setErrorCarga("");
 
-      if (!respuesta.ok) {
-        throw new Error("No se pudieron consultar los fabricantes");
+    try {
+      const datos = await peticion(API);
+
+      if (!Array.isArray(datos)) {
+        throw new Error("El servidor no devolvió una lista de fabricantes.");
       }
 
-      const datos = await respuesta.json();
       setFabricantes(datos);
     } catch (error) {
-      console.error("Error:", error);
-      alert("No se pudieron cargar los fabricantes. Revisa el servidor.");
+      console.error("Error al cargar fabricantes:", error);
+      setErrorCarga(error.message);
     } finally {
       setCargando(false);
     }
@@ -42,14 +87,17 @@ function Fabricantes() {
     cargarFabricantes();
   }, []);
 
+  // CAMBIAR CAMPOS
   const cambiarCampo = (e) => {
-    setFormulario({
-      ...formulario,
-      [e.target.name]: e.target.value
-    });
+    const { name, value } = e.target;
+
+    setFormulario(anterior => ({
+      ...anterior,
+      [name]: value
+    }));
   };
 
-  // INSERTAR O MODIFICAR
+  // INSERTAR O ACTUALIZAR
   const insertar = async () => {
     if (
       !formulario.nombre.trim() ||
@@ -61,39 +109,38 @@ function Fabricantes() {
       return;
     }
 
+    if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formulario.correo.trim())
+    ) {
+      alert("Escribe un correo electrónico válido.");
+      return;
+    }
+
     try {
       const datos = {
-        nombre: formulario.nombre,
-        telefono: formulario.telefono,
-        correo: formulario.correo,
-        direccion: formulario.direccion
+        nombre: formulario.nombre.trim(),
+        telefono: formulario.telefono.trim(),
+        correo: formulario.correo.trim(),
+        direccion: formulario.direccion.trim()
       };
 
       const url = editando
         ? `${API}/${formulario.id}`
         : API;
 
-      const respuesta = await fetch(url, {
+      await peticion(url, {
         method: editando ? "PUT" : "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
         body: JSON.stringify(datos)
       });
 
-      const resultado = await respuesta.json();
-
-      if (!respuesta.ok) {
-        throw new Error(resultado.error || resultado.mensaje || "Error al guardar");
-      }
-
-      alert(editando
-        ? "Fabricante actualizado correctamente en MySQL."
-        : "Fabricante insertado correctamente en MySQL."
+      alert(
+        editando
+          ? "Fabricante actualizado correctamente."
+          : "Fabricante registrado correctamente."
       );
 
-      await cargarFabricantes();
       limpiar();
+      await cargarFabricantes();
 
     } catch (error) {
       console.error("Error al guardar:", error);
@@ -108,9 +155,11 @@ function Fabricantes() {
       return;
     }
 
+    const texto = busqueda.trim().toLowerCase();
+
     const encontrado = fabricantes.find(f =>
-      f.nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
-      String(f.id) === busqueda.trim()
+      String(f.nombre || "").toLowerCase().includes(texto) ||
+      String(f.id) === texto
     );
 
     if (!encontrado) {
@@ -118,14 +167,21 @@ function Fabricantes() {
       return;
     }
 
-    setFormulario({ ...encontrado });
+    setFormulario({
+      id: encontrado.id,
+      nombre: encontrado.nombre || "",
+      telefono: encontrado.telefono || "",
+      correo: encontrado.correo || "",
+      direccion: encontrado.direccion || ""
+    });
+
     setEditando(true);
   };
 
   // MODIFICAR
   const modificar = () => {
     if (!formulario.id) {
-      alert("Selecciona un fabricante de la tabla o búscalo primero.");
+      alert("Primero busca o selecciona un fabricante.");
       return;
     }
 
@@ -133,38 +189,32 @@ function Fabricantes() {
     alert("Modifica los datos y presiona Guardar cambios.");
   };
 
-  // ELIMINAR DESDE MYSQL
+  // ELIMINAR
   const eliminar = async (id) => {
     if (!window.confirm("¿Deseas eliminar este fabricante?")) {
       return;
     }
 
     try {
-      const respuesta = await fetch(`${API}/${id}`, {
+      await peticion(`${API}/${id}`, {
         method: "DELETE"
       });
 
-      const resultado = await respuesta.json();
+      alert("Fabricante eliminado correctamente.");
 
-      if (!respuesta.ok) {
-        throw new Error(resultado.error || "No se pudo eliminar");
-      }
-
-      alert("Fabricante eliminado correctamente de MySQL.");
-
-      await cargarFabricantes();
-
-      if (Number(formulario.id) === Number(id)) {
+      if (String(formulario.id) === String(id)) {
         limpiar();
       }
 
+      await cargarFabricantes();
+
     } catch (error) {
       console.error("Error al eliminar:", error);
-      alert("Error al eliminar: " + error.message);
+      alert("No se pudo eliminar: " + error.message);
     }
   };
 
-  // LIMPIAR FORMULARIO
+  // LIMPIAR
   const limpiar = () => {
     setFormulario(vacio);
     setBusqueda("");
@@ -173,17 +223,22 @@ function Fabricantes() {
 
   return (
     <section className="fabricantes-pagina">
+
       <header className="fabricantes-encabezado">
         <span>🐾 Mundo Animal</span>
         <h1>Administración de fabricantes</h1>
-        <p>Registra y administra los proveedores de productos de la tienda.</p>
+        <p>
+          Registra y administra los proveedores de productos de la tienda.
+        </p>
       </header>
 
       <div className="fabricantes-panel">
         <h2>Datos del fabricante</h2>
 
         <div className="fabricantes-formulario">
-          <label>Nombre del fabricante
+
+          <label>
+            Nombre del fabricante
             <input
               name="nombre"
               value={formulario.nombre}
@@ -192,8 +247,10 @@ function Fabricantes() {
             />
           </label>
 
-          <label>Teléfono
+          <label>
+            Teléfono
             <input
+              type="tel"
               name="telefono"
               value={formulario.telefono}
               onChange={cambiarCampo}
@@ -201,7 +258,8 @@ function Fabricantes() {
             />
           </label>
 
-          <label>Correo electrónico
+          <label>
+            Correo electrónico
             <input
               type="email"
               name="correo"
@@ -211,7 +269,8 @@ function Fabricantes() {
             />
           </label>
 
-          <label>Dirección
+          <label>
+            Dirección
             <input
               name="direccion"
               value={formulario.direccion}
@@ -219,12 +278,16 @@ function Fabricantes() {
               placeholder="Dirección del fabricante"
             />
           </label>
+
         </div>
 
         <div className="fabricantes-busqueda">
           <input
             value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
+            onChange={e => setBusqueda(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === "Enter") buscar();
+            }}
             placeholder="Buscar por nombre o ID..."
           />
 
@@ -251,10 +314,22 @@ function Fabricantes() {
       <div className="fabricantes-tabla-panel">
         <h2>Registro de fabricantes</h2>
 
-        <p>Fabricantes registrados: {fabricantes.length}</p>
+        <p>
+          Fabricantes registrados: {fabricantes.length}
+        </p>
+
+        {errorCarga && (
+          <div className="fabricantes-error">
+            <p>{errorCarga}</p>
+            <button onClick={cargarFabricantes}>
+              Volver a intentar
+            </button>
+          </div>
+        )}
 
         <div className="fabricantes-tabla-scroll">
           <table className="fabricantes-tabla">
+
             <thead>
               <tr>
                 <th>ID</th>
@@ -269,12 +344,16 @@ function Fabricantes() {
             <tbody>
               {cargando ? (
                 <tr>
-                  <td colSpan="6">Cargando fabricantes...</td>
+                  <td colSpan="6">
+                    Conectando con el servidor...
+                  </td>
                 </tr>
               ) : fabricantes.length === 0 ? (
                 <tr>
                   <td colSpan="6">
-                    Todavía no hay fabricantes registrados.
+                    {errorCarga
+                      ? "No se pudieron consultar los registros."
+                      : "Todavía no hay fabricantes registrados."}
                   </td>
                 </tr>
               ) : (
@@ -290,7 +369,14 @@ function Fabricantes() {
                       <button
                         className="fab-editar"
                         onClick={() => {
-                          setFormulario({ ...f });
+                          setFormulario({
+                            id: f.id,
+                            nombre: f.nombre || "",
+                            telefono: f.telefono || "",
+                            correo: f.correo || "",
+                            direccion: f.direccion || ""
+                          });
+
                           setEditando(true);
                         }}
                       >
@@ -308,9 +394,11 @@ function Fabricantes() {
                 ))
               )}
             </tbody>
+
           </table>
         </div>
       </div>
+
     </section>
   );
 }
